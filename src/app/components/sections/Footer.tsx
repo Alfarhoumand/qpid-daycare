@@ -49,7 +49,7 @@ export function Footer() {
 
           {/* Quick links */}
           <div>
-            <h3 className="text-cocoa-600 mb-3">Quick Links</h3>
+            <h3 className="text-cocoa-600 mb-3 text-lg font-semibold leading-snug">Quick Links</h3>
             <ul className="space-y-2">
               {QUICK_LINKS.map((l) => (
                 <li key={l.href}>
@@ -66,7 +66,7 @@ export function Footer() {
 
           {/* Resources */}
           <div>
-            <h3 className="text-cocoa-600 mb-3">Parent Resources</h3>
+            <h3 className="text-cocoa-600 mb-3 text-lg font-semibold leading-snug">Parent Resources</h3>
             <ul className="space-y-2">
               {RESOURCES.map((l) => (
                 <li key={l.href}>
@@ -83,7 +83,7 @@ export function Footer() {
 
           {/* CTA */}
           <div>
-            <h3 className="text-cocoa-600 mb-3">Come Say Hello</h3>
+            <h3 className="text-cocoa-600 mb-3 text-lg font-semibold leading-snug">Come Say Hello</h3>
             <p className="text-cocoa-600 font-body text-[0.95rem] mb-4">
               We&rsquo;d love to show you around and meet your family.
             </p>
