@@ -350,7 +350,7 @@ export function ContactSection() {
               </div>
 
               <div>
-                <Label htmlFor="contact">Phone or email</Label>
+                <Label htmlFor="tour-contact">Phone or email</Label>
                 <Controller
                   name="contact"
                   control={control}
@@ -364,7 +364,7 @@ export function ContactSection() {
                   render={({ field: { ref, ...field } }) => (
                     <Input
                       {...field}
-                      id="contact"
+                      id="tour-contact"
                       autoComplete="tel"
                       placeholder="How can we reach you?"
                       className={fieldBase}

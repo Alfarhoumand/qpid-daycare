@@ -39,7 +39,7 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <QpidLogo size="sm" />
-            <p className="mt-4 text-cocoa-400 font-body text-[0.95rem]">
+            <p className="mt-4 text-cocoa-600 font-body text-[0.95rem]">
               A warm, loving home daycare in Oceanside, California. Nurturing hearts, growing
               together.
               <br />
@@ -49,13 +49,13 @@ export function Footer() {
 
           {/* Quick links */}
           <div>
-            <h4 className="text-cocoa-600 mb-3">Quick Links</h4>
+            <h3 className="text-cocoa-600 mb-3">Quick Links</h3>
             <ul className="space-y-2">
               {QUICK_LINKS.map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="text-cocoa-400 font-body hover:text-qpid-green transition-colors"
+                    className="text-cocoa-600 font-body hover:text-qpid-green transition-colors"
                   >
                     {l.label}
                   </a>
@@ -66,13 +66,13 @@ export function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="text-cocoa-600 mb-3">Parent Resources</h4>
+            <h3 className="text-cocoa-600 mb-3">Parent Resources</h3>
             <ul className="space-y-2">
               {RESOURCES.map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="text-cocoa-400 font-body hover:text-qpid-green transition-colors"
+                    className="text-cocoa-600 font-body hover:text-qpid-green transition-colors"
                   >
                     {l.label}
                   </a>
@@ -83,8 +83,8 @@ export function Footer() {
 
           {/* CTA */}
           <div>
-            <h4 className="text-cocoa-600 mb-3">Come Say Hello</h4>
-            <p className="text-cocoa-400 font-body text-[0.95rem] mb-4">
+            <h3 className="text-cocoa-600 mb-3">Come Say Hello</h3>
+            <p className="text-cocoa-600 font-body text-[0.95rem] mb-4">
               We&rsquo;d love to show you around and meet your family.
             </p>
             <QpidButton href="#contact" icon={<Heart className="w-4 h-4" />}>
@@ -94,11 +94,11 @@ export function Footer() {
         </div>
 
         <div className="mt-14 border-t border-white/70 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-cocoa-400 font-body text-[0.85rem]">
+          <p className="text-cocoa-600 font-body text-[0.85rem]">
             © {new Date().getFullYear()} Qpid Family Child Care · Licensed Family Child Care ·
             Oceanside, CA
           </p>
-          <p className="flex items-center gap-1.5 text-cocoa-400 font-body text-[0.85rem]">
+          <p className="flex items-center gap-1.5 text-cocoa-600 font-body text-[0.85rem]">
             Made with <Heart className="w-4 h-4 inline" color="#F28C7A" /> for little hearts
           </p>
         </div>

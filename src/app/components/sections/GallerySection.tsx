@@ -3,24 +3,87 @@ import { motion, useReducedMotion } from "motion/react";
 import { SectionHeading } from "../SectionHeading";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../ui/dialog";
 import { Cloud, House, Sun } from "../illustrations/QpidIllustrations";
-import { ImageWithFallback } from "../figma/ImageWithFallback";
 
-import playImg from "@/assets/gallery/play.png";
-import readingImg from "@/assets/gallery/reading.png";
-import napImg from "@/assets/gallery/nap.png";
-import outdoorImg from "@/assets/gallery/outdoor.png";
-import mealsImg from "@/assets/gallery/meals.png";
-import learningImg from "@/assets/gallery/learning.png";
-import circleImg from "@/assets/gallery/circle.png";
+import play320Avif from "@/assets/gallery/optimized/play-320.avif";
+import play480Avif from "@/assets/gallery/optimized/play-480.avif";
+import play768Avif from "@/assets/gallery/optimized/play-768.avif";
+import play320Webp from "@/assets/gallery/optimized/play-320.webp";
+import play480Webp from "@/assets/gallery/optimized/play-480.webp";
+import play768Webp from "@/assets/gallery/optimized/play-768.webp";
+import playJpg from "@/assets/gallery/optimized/play.jpg";
+
+import reading320Avif from "@/assets/gallery/optimized/reading-320.avif";
+import reading480Avif from "@/assets/gallery/optimized/reading-480.avif";
+import reading768Avif from "@/assets/gallery/optimized/reading-768.avif";
+import reading320Webp from "@/assets/gallery/optimized/reading-320.webp";
+import reading480Webp from "@/assets/gallery/optimized/reading-480.webp";
+import reading768Webp from "@/assets/gallery/optimized/reading-768.webp";
+import readingJpg from "@/assets/gallery/optimized/reading.jpg";
+
+import nap320Avif from "@/assets/gallery/optimized/nap-320.avif";
+import nap480Avif from "@/assets/gallery/optimized/nap-480.avif";
+import nap768Avif from "@/assets/gallery/optimized/nap-768.avif";
+import nap320Webp from "@/assets/gallery/optimized/nap-320.webp";
+import nap480Webp from "@/assets/gallery/optimized/nap-480.webp";
+import nap768Webp from "@/assets/gallery/optimized/nap-768.webp";
+import napJpg from "@/assets/gallery/optimized/nap.jpg";
+
+import outdoor320Avif from "@/assets/gallery/optimized/outdoor-320.avif";
+import outdoor480Avif from "@/assets/gallery/optimized/outdoor-480.avif";
+import outdoor768Avif from "@/assets/gallery/optimized/outdoor-768.avif";
+import outdoor320Webp from "@/assets/gallery/optimized/outdoor-320.webp";
+import outdoor480Webp from "@/assets/gallery/optimized/outdoor-480.webp";
+import outdoor768Webp from "@/assets/gallery/optimized/outdoor-768.webp";
+import outdoorJpg from "@/assets/gallery/optimized/outdoor.jpg";
+
+import meals320Avif from "@/assets/gallery/optimized/meals-320.avif";
+import meals480Avif from "@/assets/gallery/optimized/meals-480.avif";
+import meals768Avif from "@/assets/gallery/optimized/meals-768.avif";
+import meals320Webp from "@/assets/gallery/optimized/meals-320.webp";
+import meals480Webp from "@/assets/gallery/optimized/meals-480.webp";
+import meals768Webp from "@/assets/gallery/optimized/meals-768.webp";
+import mealsJpg from "@/assets/gallery/optimized/meals.jpg";
+
+import learning320Avif from "@/assets/gallery/optimized/learning-320.avif";
+import learning480Avif from "@/assets/gallery/optimized/learning-480.avif";
+import learning768Avif from "@/assets/gallery/optimized/learning-768.avif";
+import learning320Webp from "@/assets/gallery/optimized/learning-320.webp";
+import learning480Webp from "@/assets/gallery/optimized/learning-480.webp";
+import learning768Webp from "@/assets/gallery/optimized/learning-768.webp";
+import learningJpg from "@/assets/gallery/optimized/learning.jpg";
+
+import circle320Avif from "@/assets/gallery/optimized/circle-320.avif";
+import circle480Avif from "@/assets/gallery/optimized/circle-480.avif";
+import circle768Avif from "@/assets/gallery/optimized/circle-768.avif";
+import circle320Webp from "@/assets/gallery/optimized/circle-320.webp";
+import circle480Webp from "@/assets/gallery/optimized/circle-480.webp";
+import circle768Webp from "@/assets/gallery/optimized/circle-768.webp";
+import circleJpg from "@/assets/gallery/optimized/circle.jpg";
+
+type ResponsiveImage = {
+  alt: string;
+  avifSrcSet: string;
+  webpSrcSet: string;
+  fallback: string;
+  width: number;
+  height: number;
+};
 
 type Scene = {
   key: string;
   label: string;
   caption: string;
   bg: string;
-  image?: string;
+  photo?: ResponsiveImage;
   render?: (large?: boolean) => React.ReactNode;
 };
+
+const TILE_SIZES = "(max-width: 768px) 50vw, 25vw";
+const LIGHTBOX_SIZES = "(max-width: 640px) 100vw, 512px";
+
+function srcSet(urls: [string, string, string]) {
+  return `${urls[0]} 320w, ${urls[1]} 480w, ${urls[2]} 768w`;
+}
 
 const SCENES: Scene[] = [
   {
@@ -28,42 +91,84 @@ const SCENES: Scene[] = [
     label: "Play Area",
     caption: "A bright corner full of blocks, toys, and imagination.",
     bg: "linear-gradient(160deg,#FFF3D8,#FDE7C8)",
-    image: playImg,
+    photo: {
+      alt: "Indoor playroom with a teepee, plush animal rockers, and fruit-shaped bean bag chairs",
+      avifSrcSet: srcSet([play320Avif, play480Avif, play768Avif]),
+      webpSrcSet: srcSet([play320Webp, play480Webp, play768Webp]),
+      fallback: playJpg,
+      width: 1024,
+      height: 768,
+    },
   },
   {
     key: "reading",
     label: "Reading Corner",
     caption: "Cozy stories and soft cushions for quiet time.",
     bg: "linear-gradient(160deg,#E4F3FB,#DCEBF7)",
-    image: readingImg,
+    photo: {
+      alt: "Fruit-shaped bean bag chairs with books and a wooden activity cube by a bookshelf",
+      avifSrcSet: srcSet([reading320Avif, reading480Avif, reading768Avif]),
+      webpSrcSet: srcSet([reading320Webp, reading480Webp, reading768Webp]),
+      fallback: readingJpg,
+      width: 1024,
+      height: 768,
+    },
   },
   {
     key: "nap",
     label: "Nap Area",
     caption: "Calm, peaceful rest to recharge little bodies.",
     bg: "linear-gradient(160deg,#EDE7FB,#E4E8FB)",
-    image: napImg,
+    photo: {
+      alt: "Two low nap cots with patterned blankets on a soft play mat in a sunny room",
+      avifSrcSet: srcSet([nap320Avif, nap480Avif, nap768Avif]),
+      webpSrcSet: srcSet([nap320Webp, nap480Webp, nap768Webp]),
+      fallback: napJpg,
+      width: 1024,
+      height: 768,
+    },
   },
   {
     key: "outdoor",
     label: "Outdoor Play",
     caption: "Fresh air, sunshine, and room to run and grow.",
     bg: "linear-gradient(160deg,#DDF3FB,#E8F6EE)",
-    image: outdoorImg,
+    photo: {
+      alt: "Fenced backyard patio with a playhouse, slide, picnic table, and ride-on toys",
+      avifSrcSet: srcSet([outdoor320Avif, outdoor480Avif, outdoor768Avif]),
+      webpSrcSet: srcSet([outdoor320Webp, outdoor480Webp, outdoor768Webp]),
+      fallback: outdoorJpg,
+      width: 1024,
+      height: 768,
+    },
   },
   {
     key: "meals",
     label: "Meal & Snack Setup",
     caption: "Healthy, provided meals shared together.",
     bg: "linear-gradient(160deg,#FFF3D8,#FDEBD8)",
-    image: mealsImg,
+    photo: {
+      alt: "Colorful children's meals with fruit, yogurt, heart-shaped pancakes, and toddler utensils",
+      avifSrcSet: srcSet([meals320Avif, meals480Avif, meals768Avif]),
+      webpSrcSet: srcSet([meals320Webp, meals480Webp, meals768Webp]),
+      fallback: mealsJpg,
+      width: 1024,
+      height: 768,
+    },
   },
   {
     key: "learning",
     label: "Learning Materials",
     caption: "Crayons, letters, and hands-on discovery.",
     bg: "linear-gradient(160deg,#E8F6EE,#DDF3FB)",
-    image: learningImg,
+    photo: {
+      alt: "Outdoor picnic table set with alphabet puzzles, crayons, paints, and picture books",
+      avifSrcSet: srcSet([learning320Avif, learning480Avif, learning768Avif]),
+      webpSrcSet: srcSet([learning320Webp, learning480Webp, learning768Webp]),
+      fallback: learningJpg,
+      width: 768,
+      height: 1024,
+    },
   },
   {
     key: "home",
@@ -83,22 +188,42 @@ const SCENES: Scene[] = [
     label: "Circle Time",
     caption: "Songs, colors, and shapes we learn together.",
     bg: "linear-gradient(160deg,#FDE7EF,#FFF3D8)",
-    image: circleImg,
+    photo: {
+      alt: "Child-sized tables and chairs indoors looking out to a backyard play area",
+      avifSrcSet: srcSet([circle320Avif, circle480Avif, circle768Avif]),
+      webpSrcSet: srcSet([circle320Webp, circle480Webp, circle768Webp]),
+      fallback: circleJpg,
+      width: 1024,
+      height: 768,
+    },
   },
 ];
 
 function SceneMedia({ scene, large = false }: { scene: Scene; large?: boolean }) {
-  if (scene.image) {
+  if (scene.photo) {
+    const { photo } = scene;
     return (
-      <ImageWithFallback
-        src={scene.image}
-        alt={scene.label}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      <picture>
+        <source type="image/avif" srcSet={photo.avifSrcSet} sizes={large ? LIGHTBOX_SIZES : TILE_SIZES} />
+        <source type="image/webp" srcSet={photo.webpSrcSet} sizes={large ? LIGHTBOX_SIZES : TILE_SIZES} />
+        <img
+          src={photo.fallback}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
     );
   }
 
-  return <>{scene.render?.(large)}</>;
+  return (
+    <div className="absolute inset-0" aria-hidden="true">
+      {scene.render?.(large)}
+    </div>
+  );
 }
 
 export function GallerySection() {
@@ -123,6 +248,7 @@ export function GallerySection() {
           {SCENES.map((s, i) => (
             <motion.button
               key={s.key}
+              type="button"
               onClick={() => setActive(s)}
               initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 20 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
