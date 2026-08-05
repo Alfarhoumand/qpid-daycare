@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { SectionHeading } from "../SectionHeading";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../ui/dialog";
-import { Cloud, House, Sun } from "../illustrations/QpidIllustrations";
 
 import play320Avif from "@/assets/gallery/optimized/play-320.avif";
 import play480Avif from "@/assets/gallery/optimized/play-480.avif";
@@ -51,6 +50,14 @@ import learning320Webp from "@/assets/gallery/optimized/learning-320.webp";
 import learning480Webp from "@/assets/gallery/optimized/learning-480.webp";
 import learning768Webp from "@/assets/gallery/optimized/learning-768.webp";
 import learningJpg from "@/assets/gallery/optimized/learning.jpg";
+
+import home320Avif from "@/assets/gallery/optimized/home-320.avif";
+import home480Avif from "@/assets/gallery/optimized/home-480.avif";
+import home768Avif from "@/assets/gallery/optimized/home-768.avif";
+import home320Webp from "@/assets/gallery/optimized/home-320.webp";
+import home480Webp from "@/assets/gallery/optimized/home-480.webp";
+import home768Webp from "@/assets/gallery/optimized/home-768.webp";
+import homeJpg from "@/assets/gallery/optimized/home.jpg";
 
 import circle320Avif from "@/assets/gallery/optimized/circle-320.avif";
 import circle480Avif from "@/assets/gallery/optimized/circle-480.avif";
@@ -175,13 +182,14 @@ const SCENES: Scene[] = [
     label: "Our Home",
     caption: "A warm, home-like setting children love.",
     bg: "linear-gradient(160deg,#DDF3FB,#FFF3D8)",
-    render: () => (
-      <>
-        <House className="absolute bottom-2 left-1/2 -translate-x-1/2 w-48" />
-        <Cloud className="absolute top-6 left-8 w-24 opacity-80" />
-        <Sun className="absolute top-4 right-10 w-20" />
-      </>
-    ),
+    photo: {
+      alt: "Rainbow-painted wooden fence along a sunny walkway outside the daycare",
+      avifSrcSet: srcSet([home320Avif, home480Avif, home768Avif]),
+      webpSrcSet: srcSet([home320Webp, home480Webp, home768Webp]),
+      fallback: homeJpg,
+      width: 1024,
+      height: 768,
+    },
   },
   {
     key: "circle",
