@@ -1,14 +1,12 @@
-import { toast } from "sonner";
 import { Reveal } from "../motion/Reveal";
-import { QpidButton } from "../ui-brand/QpidButton";
 import { FloatingObject } from "../motion/FloatingObject";
 import { Storybook, Heart, Star, Rainbow } from "../illustrations/QpidIllustrations";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
-import { Clock, DollarSign, CalendarX, Apple, Backpack, BookOpen, Download } from "lucide-react";
+import { Clock, DollarSign, CalendarX, Apple, Backpack } from "lucide-react";
 
 /**
  * Parent Handbook — calm, organized. Quick policy cards + FAQ accordion built
- * from real handbook content. Buttons are stubbed (no real PDF yet).
+ * from real handbook content.
  */
 
 const QUICK = [
@@ -102,8 +100,6 @@ const FAQ = [
 ];
 
 export function HandbookSection() {
-  const notify = (msg: string) => toast.success(msg, { description: "This is a demo — the full handbook PDF will be linked here." });
-
   return (
     <section id="handbook" className="relative py-24 md:py-28 overflow-hidden">
       <FloatingObject className="absolute top-10 right-[8%]" duration={9} amplitude={12}>
@@ -112,7 +108,7 @@ export function HandbookSection() {
 
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Left: intro + quick cards + buttons */}
+          {/* Left: intro + quick cards + tuition */}
           <div>
             <Reveal>
               <span className="inline-block rounded-full bg-qpid-green px-4 py-1.5 mb-4 font-heading font-bold text-[0.8rem] text-white tracking-wide">
@@ -156,21 +152,6 @@ export function HandbookSection() {
                   Weekly Tuition
                 </p>
                 <TuitionTable />
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <QpidButton onClick={() => notify("Opening the handbook")} icon={<BookOpen className="w-5 h-5" />}>
-                  View Handbook
-                </QpidButton>
-                <QpidButton
-                  variant="secondary"
-                  onClick={() => notify("Preparing your download")}
-                  icon={<Download className="w-5 h-5" />}
-                >
-                  Download PDF
-                </QpidButton>
               </div>
             </Reveal>
           </div>
