@@ -1,5 +1,8 @@
 name = "qpid-daycare"
 compatibility_date = "2026-07-19"
 
+# The full site is offline. The Worker serves the static holding page in
+# ./under-construction instead of the Vite build. To bring the full site
+# back, set directory to "./dist" and push to main.
 [assets]
-directory = "./dist"
+directory = "./under-construction"
